@@ -1,0 +1,124 @@
+{
+  "info": {
+    "name": "To-Do REST API",
+    "description": "Sample requests for every endpoint of the To-Do List REST API. Run \"1. Create Task\" first: its test script saves the new id into the {{taskId}} variable used by the other requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "taskId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Create Task (POST)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "if (body.data && body.data.id) pm.collectionVariables.set('taskId', body.data.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Finish Week 7 REST API report\",\n  \"description\": \"Add screenshots and APA references\",\n  \"dueDate\": \"2026-12-20\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/tasks", "host": ["{{baseUrl}}"], "path": ["api", "tasks"] }
+      }
+    },
+    {
+      "name": "1b. Create Task - missing title (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"description\": \"This task has no title\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/tasks", "host": ["{{baseUrl}}"], "path": ["api", "tasks"] }
+      }
+    },
+    {
+      "name": "2. Get All Tasks (GET)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/tasks", "host": ["{{baseUrl}}"], "path": ["api", "tasks"] }
+      }
+    },
+    {
+      "name": "2b. Get Completed Tasks (GET ?completed=true)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks?completed=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tasks"],
+          "query": [{ "key": "completed", "value": "true" }]
+        }
+      }
+    },
+    {
+      "name": "2c. Get Pending Tasks (GET ?completed=false)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks?completed=false",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tasks"],
+          "query": [{ "key": "completed", "value": "false" }]
+        }
+      }
+    },
+    {
+      "name": "3. Get One Task (GET /:id)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/tasks/{{taskId}}", "host": ["{{baseUrl}}"], "path": ["api", "tasks", "{{taskId}}"] }
+      }
+    },
+    {
+      "name": "3b. Get One Task - not found (404)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/64b7f0c2a1b2c3d4e5f60718",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tasks", "64b7f0c2a1b2c3d4e5f60718"]
+        }
+      }
+    },
+    {
+      "name": "4. Update Task (PATCH /:id)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"isCompleted\": true\n}" },
+        "url": { "raw": "{{baseUrl}}/api/tasks/{{taskId}}", "host": ["{{baseUrl}}"], "path": ["api", "tasks", "{{taskId}}"] }
+      }
+    },
+    {
+      "name": "4b. Replace Task (PUT /:id)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Submit Week 7 report on Turnitin\",\n  \"description\": \"Due Sunday 11:59 PM PST\",\n  \"isCompleted\": false,\n  \"dueDate\": \"2026-12-14\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/tasks/{{taskId}}", "host": ["{{baseUrl}}"], "path": ["api", "tasks", "{{taskId}}"] }
+      }
+    },
+    {
+      "name": "5. Delete Task (DELETE /:id)",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{baseUrl}}/api/tasks/{{taskId}}", "host": ["{{baseUrl}}"], "path": ["api", "tasks", "{{taskId}}"] }
+      }
+    }
+  ]
+}
