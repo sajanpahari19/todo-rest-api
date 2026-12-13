@@ -80,7 +80,7 @@ Open http://localhost:3000 in a browser. You should see `"To-Do REST API is runn
 ## 6. Test the live endpoints
 
 - **Postman:** File, then Import, then choose `postman/Todo-REST-API.postman_collection.json`. Run **1. Create Task** first: it saves the new task's id into `{{taskId}}` automatically for the other requests.
-- **VS Code:** install the *REST Client*
+
 ## 7. Troubleshooting
 
 | Problem | Fix |
