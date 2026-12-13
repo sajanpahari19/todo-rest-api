@@ -26,7 +26,6 @@ todo-rest-api/
 │   ├── middleware/errorHandler.js
 │   └── utils/ (HttpError.js, asyncHandler.js)
 ├── postman/Todo-REST-API.postman_collection.json
-├── api.http                   # same requests for the VS Code REST Client
 ├── SETUP.md                   # database and environment setup guide
 └── .env.example
 ```

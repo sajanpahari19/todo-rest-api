@@ -14,7 +14,7 @@ How to configure the environment and connect the To-Do REST API to a MongoDB dat
 ## 2. Install the project
 
 ```bash
-git clone https://github.com/SampadaSyangbo/todo-rest-api.git
+git clone https://github.com/sajanpahari19/todo-rest-api 
 cd todo-rest-api
 npm install
 ```
@@ -80,8 +80,7 @@ Open http://localhost:3000 in a browser. You should see `"To-Do REST API is runn
 ## 6. Test the live endpoints
 
 - **Postman:** File, then Import, then choose `postman/Todo-REST-API.postman_collection.json`. Run **1. Create Task** first: it saves the new task's id into `{{taskId}}` automatically for the other requests.
-- **VS Code:** install the *REST Client* extension, open `api.http`, and click **Send Request** above each block.
-
+- **VS Code:** install the *REST Client*
 ## 7. Troubleshooting
 
 | Problem | Fix |
